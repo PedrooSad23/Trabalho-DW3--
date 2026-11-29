@@ -24,30 +24,32 @@ require_once "../verificar_login.php";
                 <th>Ações</th>
             </tr>
             <?php
-            $sql = "SELECT c.idconsulta, m.nome as medico, p.nome as paciente, q.idquarto, c.data_consulta, c.horario 
-                    FROM consulta c, medico m, paciente p, quarto q 
-                    WHERE c.idmedico = m.idmedico 
-                      AND c.idpaciente = p.idpaciente 
-                      AND c.idquarto = q.idquarto";
-            $res = mysqli_query($conexao, $sql);
 
-            while ($c = mysqli_fetch_assoc($res)) {
+            $sql = "SELECT linha.idconsulta, um.nome as medico, up.nome as paciente, q.idquarto, linha.data_consulta, linha.horario 
+                    FROM consulta linha, usuario um, usuario up, quarto q 
+                    WHERE linha.idmedico = um.idusuario 
+                      AND linha.idpaciente = up.idusuario 
+                      AND linha.idquarto = q.idquarto";
+            
+            $resultado = mysqli_query($conexao, $sql);
+
+            while ($linha = mysqli_fetch_assoc($resultado)) {
                 echo "<tr>";
-                echo "<td>{$c['medico']}</td>";
-                echo "<td>{$c['paciente']}</td>";
-                echo "<td>Q. {$c['idquarto']}</td>";
-                echo "<td>{$c['data_consulta']} {$c['horario']}</td>";
+                echo "<td>{$linha['medico']}</td>";
+                echo "<td>{$linha['paciente']}</td>";
+                echo "<td>Q. {$linha['idquarto']}</td>";
+                echo "<td>{$linha['data_consulta']} {$linha['horario']}</td>";
                 echo "<td>
-                        <a href='editar_consulta.php?id={$c['idconsulta']}'>Editar</a> | 
-                        <a href='deletar_consulta.php?id={$c['idconsulta']}' onclick='return confirm(\"Tens a certeza que queres apagar?\")'>Excluir</a>
+                        <a href='edit_consulta.php?id={$linha['idconsulta']}'>Editar</a> | 
+                        <a href='ex_consulta.php?id={$linha['idconsulta']}' onclick='return confirm(\"Tens a certeza que queres apagar?\")'>Excluir</a>
                       </td>";
                 echo "</tr>";
             }
             ?>
         </table>
-
+        <br>
         <a href="form_consulta.php">Nova Consulta</a> |
-        <a href="principal.php">Voltar</a>
+        <a href="../principal.php">Voltar</a>
     </div>
 </body>
 

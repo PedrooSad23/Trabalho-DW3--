@@ -27,12 +27,12 @@ if (isset($_POST['email']) && isset($_POST['senha'])) {
             exit();
         } else {
 
-            header("Location: index.php?erro=login");
+            header("Location: ../index.php?erro=login");
             exit();
         }
     } else {
 
-        header("Location: index.php?erro=login");
+        header("Location: ../index.php?erro=login");
         exit();
     }
 }

@@ -19,41 +19,45 @@ require_once "../conexao.php";
 
             Médico:<br>
             <select name="idmedico" required>
-                <option value="">Selecione</option>
+                <option value="">Selecione o Médico</option>
                 <?php
-                $sql = "SELECT idmedico, nome FROM medico";
+                $sql = "SELECT idusuario, nome FROM usuario";
                 $stmt = mysqli_prepare($conexao, $sql);
                 mysqli_stmt_execute($stmt);
-                $res_medicos = mysqli_stmt_get_result($stmt);
-                while ($m = mysqli_fetch_assoc($res_medicos)) {
-                    echo "<option value='{$m['idmedico']}'>{$m['nome']}</option>";
+                $resultado_medico = mysqli_stmt_get_result($stmt);
+                while ($medico = mysqli_fetch_assoc($resultado_medico)) {
+                    echo "<option value='{$medico['idusuario']}'>{$medico['nome']}</option>";
+                }
+                ?>
+            </select><br><br>
+
+            Paciente:<br>
+            <select name="idpaciente" required>
+                <option value="">Selecione o Paciente</option>
+                <?php
+                $sql = "SELECT idusuario, nome FROM usuario";
+                $stmt = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_execute($stmt);
+                $resultado_paciente = mysqli_stmt_get_result($stmt);
+                while ($paciente = mysqli_fetch_assoc($resultado_paciente)) {
+                    echo "<option value='{$paciente['idusuario']}'>{$paciente['nome']}</option>";
                 }
                 ?>
             </select><br><br>
 
             Quarto:<br>
-            <?php
-            $sql = "SELECT idquarto FROM quarto";
-            $stmt = mysqli_prepare($conexao, $sql);
-            mysqli_stmt_execute($stmt);
-            $res_quartos = mysqli_stmt_get_result($stmt);
-            while ($q = mysqli_fetch_assoc($res_quartos)) {
-                echo "<input type='checkbox' name='idquarto[]' value='{$q['idquarto']}'> Quarto {$q['idquarto']}<br>";
-            }
-            ?>
-            <br>
-
-            Paciente:<br>
-            <?php
-            $sql = "SELECT idpaciente, nome FROM paciente";
-            $stmt = mysqli_prepare($conexao, $sql);
-            mysqli_stmt_execute($stmt);
-            $res_pacientes = mysqli_stmt_get_result($stmt);
-            while ($p = mysqli_fetch_assoc($res_pacientes)) {
-                echo "<input type='checkbox' name='idpaciente[]' value='{$p['idpaciente']}'> {$p['nome']}<br>";
-            }
-            ?>
-            <br>
+            <select name="idquarto" required>
+                <option value="">Selecione o Quarto</option>
+                <?php
+                $sql = "SELECT idquarto, numero FROM quarto";
+                $stmt = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_execute($stmt);
+                $resultado_quarto = mysqli_stmt_get_result($stmt);
+                while ($quarto = mysqli_fetch_assoc($resultado_quarto)) {
+                    echo "<option value='{$quarto['idquarto']}'>Quarto {$quarto['numero']}</option>";
+                }
+                ?>
+            </select><br><br>
 
             Data:<br>
             <input type="date" name="data_consulta" required><br><br>

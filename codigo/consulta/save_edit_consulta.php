@@ -1,6 +1,6 @@
 <?php
 require_once "../conexao.php";
-require_once "../verificar_login.php";
+require_once "../proteger.php";
 
 $idconsulta = $_POST['idconsulta'];
 $idmedico = $_POST['idmedico'];

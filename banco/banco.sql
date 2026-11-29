@@ -1,4 +1,4 @@
--- MySQL Script simplificado (Usuário comum sem coluna tipo)
+-- MySQL Script corrigido com a coluna tipo nos inserts
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS `mydb`.`usuario` (
   `email` VARCHAR(150) NOT NULL,
   `senha` VARCHAR(255) NOT NULL,
   `foto` VARCHAR(250) NULL,
+  `tipo` VARCHAR(50) NOT NULL, -- 'admin', 'medico', 'paciente'
   PRIMARY KEY (`idusuario`),
   UNIQUE INDEX `email_UNIQUE` (`email` ASC))
 ENGINE = InnoDB;
@@ -62,11 +63,11 @@ ENGINE = InnoDB;
 -- DADOS INICIAIS
 -- =====================================================
 
--- 1. Inserir Usuários
+-- 1. Inserir Usuários (Com o campo 'tipo' preenchido)
 -- Senha padrão para ambos: 123456 (gerada por password_hash)
-INSERT INTO `mydb`.`usuario` (`idusuario`, `nome`, `email`, `senha`, `foto`) VALUES
-(1, 'Dr. Carlos Silva', 'carlos@hospital.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'default.png'),
-(2, 'Ana Souza', 'ana@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'default.png');
+INSERT INTO `mydb`.`usuario` (`idusuario`, `nome`, `email`, `senha`, `foto`, `tipo`) VALUES
+(1, 'Dr. Carlos Silva', 'carlos@hospital.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'default.png', 'medico'),
+(2, 'Ana Souza', 'ana@email.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'default.png', 'paciente');
 
 -- 2. Inserir Quarto
 INSERT INTO `mydb`.`quarto` (`idquarto`, `numero`, `tipo`, `capacidade`, `status`) VALUES

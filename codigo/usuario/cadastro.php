@@ -4,13 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Registar Utilizador</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
     <div class="container" style="width: 300px;">
         <h2>Registar Utilizador</h2>
-        <!-- ATENÇÃO AO enctype="multipart/form-data" para aceitar arquivos -->
         <form action="save_cadastro.php" method="post" enctype="multipart/form-data">
             Nome:<br>
             <input type="text" name="nome" required><br>
@@ -24,10 +23,18 @@
             Foto de Perfil:<br>
             <input type="file" name="foto" accept="image/*" required><br><br>
 
+            Tipo de Utilizador:<br>
+            <select name="tipo" required>
+                <option value="">Selecione</option>
+                <option value="admin">Administrador</option>
+                <option value="medico">Médico</option>
+                <option value="paciente">Paciente</option>
+            </select><br><br>
+
             <input type="submit" value="Registar">
         </form>
         <br>
-        <a href="index.php">Voltar</a>
+        <a href="../index.php">Voltar</a>
 
     </div>
 </body>
