@@ -33,7 +33,7 @@ require_once "../verificar_login.php";
                 echo "<td>{$u['email']}</td>";
                 echo "<td>
                         <a href='edit_cadastro.php?id={$u['idusuario']}'>Editar</a> | 
-                        <a href='delete_cadastro.php?id={$u['idusuario']}' onclick='return confirm(\"Tens a certeza que queres apagar este utilizador?\")'>Excluir</a>
+                        <a href='ex_cadastro.php?id={$u['idusuario']}' onclick='return confirm(\"Tens a certeza que queres apagar este utilizador?\")'>Excluir</a>
                       </td>";
                 echo "</tr>";
             }
