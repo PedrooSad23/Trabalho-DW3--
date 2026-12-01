@@ -21,7 +21,8 @@ require_once "../conexao.php";
             <select name="idmedico" required>
                 <option value="">Selecione o Médico</option>
                 <?php
-                $sql = "SELECT idusuario, nome FROM usuario";
+                // Filtra apenas utilizadores do tipo 'medico'
+                $sql = "SELECT idusuario, nome FROM usuario WHERE tipo = 'medico'";
                 $stmt = mysqli_prepare($conexao, $sql);
                 mysqli_stmt_execute($stmt);
                 $resultado_medico = mysqli_stmt_get_result($stmt);
@@ -35,7 +36,8 @@ require_once "../conexao.php";
             <select name="idpaciente" required>
                 <option value="">Selecione o Paciente</option>
                 <?php
-                $sql = "SELECT idusuario, nome FROM usuario";
+                // Filtra apenas utilizadores do tipo 'paciente'
+                $sql = "SELECT idusuario, nome FROM usuario WHERE tipo = 'paciente'";
                 $stmt = mysqli_prepare($conexao, $sql);
                 mysqli_stmt_execute($stmt);
                 $resultado_paciente = mysqli_stmt_get_result($stmt);

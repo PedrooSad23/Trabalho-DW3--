@@ -14,10 +14,11 @@ require_once "verificar_login.php";
 
 <body>
     <ul>
-        <li><a href="consulta/form_consulta.php">Cadastro de Consulta</a></li>
-        <li><a href="consulta/list_consulta.php">Consultas</a></li>
-        <li><a href="form_paciente.php">Cadastro de Paciente</a></li>
         <li><a href="usuario/list_cadastro.php">Usuários</a></li>
+        <li><a href="consulta/form_consulta.php">Cadastro de Consulta</a></li>
+        <li><a href="quarto/form_quarto.php">Cadastro de Quartos</a></li>
+        <li><a href="consulta/list_consulta.php">Consultas</a></li>
+        <li><a href="quarto/list_quarto.php">Quartos</a></li>
     </ul>
 </body>
 

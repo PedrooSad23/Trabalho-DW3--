@@ -41,7 +41,7 @@ require_once "../verificar_login.php";
                 echo "<td>{$linha['data_consulta']} {$linha['horario']}</td>";
                 echo "<td>
                         <a href='edit_consulta.php?id={$linha['idconsulta']}'>Editar</a> | 
-                        <a href='ex_consulta.php?id={$linha['idconsulta']}' onclick='return confirm(\"Tens a certeza que queres apagar?\")'>Excluir</a>
+                        <a href='ex_consulta.php?id={$linha['idconsulta']}'>Excluir</a>
                       </td>";
                 echo "</tr>";
             }
