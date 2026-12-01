@@ -1,4 +1,4 @@
--- MySQL Script corrigido com a coluna tipo nos inserts
+-- MySQL Script sem a coluna diagnostico
 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -36,7 +36,6 @@ CREATE TABLE IF NOT EXISTS `mydb`.`consulta` (
   `idquarto` INT NOT NULL,
   `data_consulta` DATE NOT NULL,
   `horario` TIME NOT NULL,
-  `diagnostico` TEXT NOT NULL,
   PRIMARY KEY (`idconsulta`),
   INDEX `fk_consulta_paciente_idx` (`idpaciente` ASC),
   INDEX `fk_consulta_medico1_idx` (`idmedico` ASC),
@@ -74,8 +73,8 @@ INSERT INTO `mydb`.`quarto` (`idquarto`, `numero`, `tipo`, `capacidade`, `status
 (1, 101, 'Enfermaria', 2, 'Disponível');
 
 -- 3. Inserir Consulta
-INSERT INTO `mydb`.`consulta` (`idconsulta`, `idpaciente`, `idmedico`, `idquarto`, `data_consulta`, `horario`, `diagnostico`) VALUES
-(1, 2, 1, 1, '2026-12-01', '14:30:00', 'Primeira consulta de rotina cardiológica.');
+INSERT INTO `mydb`.`consulta` (`idconsulta`, `idpaciente`, `idmedico`, `idquarto`, `data_consulta`, `horario`) VALUES
+(1, 2, 1, 1, '2026-12-01', '14:30:00');
 
 
 SET SQL_MODE=@OLD_SQL_MODE;

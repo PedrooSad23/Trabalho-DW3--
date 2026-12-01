@@ -26,14 +26,14 @@ require_once "../verificar_login.php";
             $sql = "SELECT idusuario, nome, email, foto FROM usuario";
             $resultado = mysqli_query($conexao, $sql);
 
-            while ($u = mysqli_fetch_assoc($resultado)) {
+            while ($linha = mysqli_fetch_assoc($resultado)) {
                 echo "<tr>";
-                echo "<td><img src='{$u['foto']}' width='50' height='50' style='object-fit: cover; border-radius: 50%;'></td>";
-                echo "<td>{$u['nome']}</td>";
-                echo "<td>{$u['email']}</td>";
+                echo "<td><img src='{$linha['foto']}' width='50' height='50' style='object-fit: cover; border-radius: 50%;'></td>";
+                echo "<td>{$linha['nome']}</td>";
+                echo "<td>{$linha['email']}</td>";
                 echo "<td>
-                        <a href='edit_cadastro.php?id={$u['idusuario']}'>Editar</a> | 
-                        <a href='ex_cadastro.php?id={$u['idusuario']}'>Excluir</a>
+                        <a href='edit_cadastro.php?id={$linha['idusuario']}'>Editar</a> | 
+                        <a href='excluir_cadastro.php?id={$linha['idusuario']}'>Excluir</a>
                       </td>";
                 echo "</tr>";
             }

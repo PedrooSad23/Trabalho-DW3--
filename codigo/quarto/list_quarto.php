@@ -27,15 +27,15 @@ require_once "../proteger.php";
             $sql = "SELECT * FROM quarto";
             $resultado = mysqli_query($conexao, $sql);
 
-            while ($q = mysqli_fetch_assoc($resultado)) {
+            while ($linha = mysqli_fetch_assoc($resultado)) {
                 echo "<tr>";
-                echo "<td>{$q['numero']}</td>";
-                echo "<td>{$q['tipo']}</td>";
-                echo "<td>{$q['capacidade']}</td>";
-                echo "<td>{$q['status']}</td>";
+                echo "<td>{$linha['numero']}</td>";
+                echo "<td>{$linha['tipo']}</td>";
+                echo "<td>{$linha['capacidade']}</td>";
+                echo "<td>{$linha['status']}</td>";
                 echo "<td>
-                        <a href='editar_quarto.php?id={$q['idquarto']}'>Editar</a> | 
-                        <a href='ex_quarto.php?id={$q['idquarto']}'>Excluir</a>
+                        <a href='editar_quarto.php?id={$linha['idquarto']}'>Editar</a> | 
+                        <a href='excluir_quarto.php?id={$linha['idquarto']}'>Excluir</a>
                       </td>";
                 echo "</tr>";
             }

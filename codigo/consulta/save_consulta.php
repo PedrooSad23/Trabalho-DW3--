@@ -4,7 +4,7 @@ require_once "../proteger.php";
 
 $idmedico = $_POST['idmedico'];
 $quartos = $_POST['idquarto'];
-$pacientes = $_POST['idpaciente']; // Vem como string se for um select normal
+$pacientes = $_POST['idpaciente'];
 $data_consulta = $_POST['data_consulta'];
 $horario = $_POST['horario'];
 $diagnostico = "Rotina";
